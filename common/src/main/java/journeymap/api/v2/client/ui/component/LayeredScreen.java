@@ -47,12 +47,15 @@ public abstract class LayeredScreen extends Screen
 
     @Override
     @Deprecated // do not call super.extractRenderState, call super.extractPopupScreen instead
-    public final void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+    public final void extractRenderState(GuiGraphicsExtractor graphics)
     {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
         if (this.backgroundScreen != null)
-        // render background screen.
+        // render background screen without mouse so nothing behind the popup shows hover state.
         {
-            this.backgroundScreen.extractRenderStateWithTooltipAndSubtitles(graphics, -1, -1, partialTicks);
+            graphics.extractWithoutMouse(() -> this.backgroundScreen.extractRenderStateWithTooltipAndSubtitles(graphics));
         }
         graphics.nextStratum();
         this.renderPopupScreenBackground(graphics, mouseX, mouseY, partialTicks);
@@ -60,9 +63,13 @@ public abstract class LayeredScreen extends Screen
         this.renderPopupScreen(graphics, mouseX, mouseY, partialTicks);
     }
 
+    /**
+     * Renders the popup screen itself. The mouse position and partial ticks are taken from the
+     * {@link GuiGraphicsExtractor} by the caller, so overrides keep the same signature as earlier versions.
+     */
     protected void renderPopupScreen(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
     {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics);
     }
 
     protected void renderPopupScreenBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
@@ -71,7 +78,7 @@ public abstract class LayeredScreen extends Screen
     }
 
     @Override
-    public final void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+    public final void extractBackground(GuiGraphicsExtractor graphics)
     {
         // no use
     }
