@@ -44,6 +44,18 @@ dependencies {
     paperweight.paperDevBundle(paper_version)
 }
 
+// NeoForm pins log4j strictly to Minecraft's version, while Paper's console logger asks for a newer patch release.
+// Align every log4j request to the version NeoForm pins so the classpath resolves.
+configurations.configureEach {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.apache.logging.log4j')
+        {
+            details.useVersion '2.26.0'
+            details.because 'NeoForm pins log4j strictly to the Minecraft version'
+        }
+    }
+}
+
 // Implement mcgradleconventions loader attribute
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
 ['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements'].each { variant ->
