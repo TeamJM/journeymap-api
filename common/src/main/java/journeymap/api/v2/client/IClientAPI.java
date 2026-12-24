@@ -307,9 +307,11 @@ public interface IClientAPI extends CommonAPI
     /**
      * Registers a map layer the mod renders from JourneyMap's chunk scans. Call during
      * {@link IClientPlugin#initialize}; a layer registered later takes effect from the next mapping session.
-     * Registering a layer with the mod id and layer id of an existing one replaces it.
+     * Registering a layer with the mod id and layer id of an existing one replaces it. Layers only show while
+     * the player uses the v2 rendering pipeline, see {@link IMapLayer}.
      *
      * @param layer the layer
+     * @throws IllegalArgumentException when the mod id is blank or the layer id does not match {@code [a-z0-9_]+}
      */
     void registerMapLayer(IMapLayer layer);
 

@@ -36,6 +36,9 @@ import javax.annotation.Nullable;
  * {@link journeymap.api.v2.client.IClientPlugin#initialize} (before any world is joined); layers registered
  * later apply from the next mapping session.</p>
  *
+ * <p>Mod layers need JourneyMap's v2 rendering pipeline, which players choose in the Advanced options. On the
+ * Legacy pipeline (the default) they are neither rendered nor offered as a map type.</p>
+ *
  * <p>{@link #render} runs concurrently on JourneyMap's render worker threads, once per chunk per pass.
  * Implementations must be thread-safe and pure: no shared mutable state, no world or file access; read
  * only the scan and the context handed in.</p>

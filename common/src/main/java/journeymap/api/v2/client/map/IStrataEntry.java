@@ -21,8 +21,8 @@
 package journeymap.api.v2.client.map;
 
 /**
- * One transparent stratum above a column's surface block (water, glass, ice, leaves), as blended into the
- * surface color. Read-only.
+ * One stratum of a column as blended into the surface color: the surface block itself, or a transparent block
+ * above it (water, glass, ice, leaves). Read-only.
  */
 public interface IStrataEntry
 {

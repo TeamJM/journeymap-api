@@ -46,27 +46,30 @@ public interface IColumnData
     int worldMinY();
 
     /**
-     * @return the world's maximum build height (exclusive)
+     * @return the Y of the world's top buildable block (inclusive, 319 in the Overworld)
      */
     int worldMaxY();
 
     /**
-     * @return the painted block's base color (RGB, biome tint applied)
+     * @return the painted block's unlit base color (RGB, biome and mod tint applied)
      */
     int blockColor();
 
     /**
-     * @return the water depth over the surface block, 0 when dry
+     * The fluid depth of the column. Lava and other fluids count too, and the depth is normally 1 when the
+     * Water Type option is Surface, because the scan then stops at the fluid's surface.
+     *
+     * @return the fluid depth, 0 when dry
      */
     int waterDepth();
 
     /**
-     * @return the seafloor Y when the column has water, else the surface height
+     * @return the seafloor Y when {@link #hasWater()}, else the surface height
      */
     int seafloorHeight();
 
     /**
-     * @return the water color (RGB) when the column has water, else 0
+     * @return the fluid's color (RGB) when {@link #hasWater()}, else 0
      */
     int waterColor();
 
@@ -76,7 +79,7 @@ public interface IColumnData
     int lightLevel();
 
     /**
-     * @return the summed light opacity of the transparent blocks above the surface block
+     * @return the summed light opacity of the column's strata, normally including the surface block itself
      */
     int lightAttenuation();
 
@@ -127,7 +130,11 @@ public interface IColumnData
     BlockState topBlockState();
 
     /**
-     * @return the transparent strata above the surface block, topmost first (empty when none)
+     * The blocks blended into the surface color, ordered bottom to top. The first entry is normally the
+     * surface block itself (the seafloor under bathymetric water), followed by any water, glass, ice or
+     * leaves above it, so blend each entry over the ones before it.
+     *
+     * @return the strata, bottom to top
      */
     List<? extends IStrataEntry> transparency();
 
@@ -177,7 +184,7 @@ public interface IColumnData
     int mapColorNorthHeight();
 
     /**
-     * @return whether this column has water above the seafloor
+     * @return whether this column has water, lava or another fluid ({@link #waterDepth()} above 0)
      */
     boolean hasWater();
 

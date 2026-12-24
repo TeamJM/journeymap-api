@@ -76,22 +76,23 @@ public interface ICaveSliceData
     int lightLevel();
 
     /**
-     * @return the cave slope toward the north neighbor
+     * @return the column's combined cave slope factor (JourneyMap currently returns the same value for all
+     *         four directions)
      */
     float slopeNorth();
 
     /**
-     * @return the cave slope toward the south neighbor
+     * @return the combined cave slope factor, see {@link #slopeNorth()}
      */
     float slopeSouth();
 
     /**
-     * @return the cave slope toward the east neighbor
+     * @return the combined cave slope factor, see {@link #slopeNorth()}
      */
     float slopeEast();
 
     /**
-     * @return the cave slope toward the west neighbor
+     * @return the combined cave slope factor, see {@link #slopeNorth()}
      */
     float slopeWest();
 
